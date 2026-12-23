@@ -6,7 +6,7 @@ on:
 jobs:
   build:
     name: Build, Typecheck, and Test Python
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         python-version:

@@ -8,7 +8,7 @@ on:
 jobs:
   coverage:
     name: Generate Coverage Report
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read # To checkout the code
       pull-requests: write # To comment on PRs
