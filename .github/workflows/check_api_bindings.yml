@@ -6,7 +6,7 @@ on:
 jobs:
   check-api-bindings:
     name: Check API Schema Bindings
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - uses: actions/checkout@v4

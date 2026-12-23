@@ -5,7 +5,7 @@ on: [push, pull_request]
 jobs:
   webui_checks:
     name: Web UI Code Format, Lint, Typecheck, Test, and Build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: ./app/web_ui
