@@ -32,7 +32,7 @@ jobs:
           - os: windows-latest
           - os: macos-latest # arm64 macOS
           - os: macos-15-intel # x86_64 macOS
-          - os: ubuntu-22.04 # x86_64 linux, oldest available GH runner. Older libc for maximal compatibility
+          - os: self-hosted # x86_64 linux, oldest available GH runner. Older libc for maximal compatibility
           - os: ubuntu-22.04-arm # arm linux build
 
     steps:
