@@ -20,7 +20,7 @@ concurrency:
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: ./app/web_ui

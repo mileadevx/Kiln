@@ -20,7 +20,7 @@ on:
 jobs:
   build:
     name: Build Desktop Apps
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.os == 'ubuntu-22.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204-arm' || matrix.os }}
     env:
       SENTRY_ENV_NAME: ${{ github.event_name == 'release' && 'production' || 'staging' }}
       SENTRY_RELEASE_TAG: ${{ github.event_name == 'release' &&
@@ -32,7 +32,7 @@ jobs:
           - os: windows-latest
           - os: macos-latest # arm64 macOS
           - os: macos-15-intel # x86_64 macOS
-          - os: self-hosted # x86_64 linux, oldest available GH runner. Older libc for maximal compatibility
+          - os: ubuntu-22.04 # x86_64 linux, oldest available GH runner. Older libc for maximal compatibility
           - os: ubuntu-22.04-arm # arm linux build
 
     steps:

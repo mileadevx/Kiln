@@ -6,7 +6,7 @@ on:
 jobs:
   check-api-bindings:
     name: Check API Schema Bindings
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
 
     steps:
       - uses: actions/checkout@v4
